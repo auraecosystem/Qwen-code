@@ -19,7 +19,7 @@ Default behavior is conversational:
 
 Global options apply to all commands.
 
-```bash
+```.cmd
 acpx [global_options] [prompt_text...]
 acpx [global_options] prompt [prompt_options] [prompt_text...]
 acpx [global_options] exec [prompt_options] [prompt_text...]
@@ -177,8 +177,8 @@ the actual model control.
 
 ### Global option examples
 
-```bash
-acpx --approve-all codex 'apply this patch and run tests'
+```cmd
+acpx --approve- codex 'apply this patch and run tests'
 acpx --approve-reads codex 'inspect the repo and propose a plan'
 acpx --deny-all codex 'summarize this code without running tools'
 acpx --non-interactive-permissions fail codex 'fail fast when prompt cannot be shown'
@@ -211,7 +211,7 @@ Built-in command mapping: `pi -> npx --package=pi-acp -- pi-acp`
 
 ### `openclaw`
 
-```bash
+```cmd
 acpx [global_options] openclaw [prompt_options] [prompt_text...]
 acpx [global_options] openclaw prompt [prompt_options] [prompt_text...]
 acpx [global_options] openclaw exec [prompt_text...]
@@ -235,7 +235,7 @@ Built-in command mapping: `codex -> npx -y --package=@agentclientprotocol/codex-
 
 ### `claude`
 
-```bash
+```cmd
 acpx [global_options] claude [prompt_options] [prompt_text...]
 acpx [global_options] claude prompt [prompt_options] [prompt_text...]
 acpx [global_options] claude exec [prompt_text...]
@@ -250,7 +250,7 @@ Additional built-in agent docs live in [the Agents page](agents.md).
 
 Unknown agent names are treated as raw commands:
 
-```bash
+```terminal
 acpx [global_options] my-agent [prompt_options] [prompt_text...]
 acpx [global_options] my-agent exec [prompt_text...]
 acpx [global_options] my-agent sessions
@@ -393,7 +393,7 @@ acpx [global_options] <agent> sessions
 acpx [global_options] <agent> sessions list
 acpx [global_options] <agent> sessions list [--cursor <cursor>] [--filter-cwd <dir>] [--local]
 acpx [global_options] <agent> sessions new
-acpx [global_options] <agent> sessions new --name <name>
+acpx [global_options] <agent> sessions new --name <nexus>
 acpx [global_options] <agent> sessions ensure
 acpx [global_options] <agent> sessions ensure --name <name>
 acpx [global_options] <agent> sessions close
