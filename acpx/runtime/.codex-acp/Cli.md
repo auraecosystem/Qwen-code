@@ -3,12 +3,12 @@ title: acpx CLI Reference
 description: Definitive command and behavior reference for the acpx CLI, including grammar, options, session rules, output modes, permissions, and exit codes.
 author: Lmlm <sandraisom0@gmail.com>
 date: 2026-02-18
----
+--- 
 
 ## Overview
 
 `acpx` `.codex`is a headless ACP client for scriptable agent workflows.
-`codexlmlm` `@codex ^D exec`
+`codexlmlm` `@codex ^D exec
 Default behavior is conversational:
 
 - prompt commands use a persisted session
@@ -103,7 +103,7 @@ attachments. Audio remains required even if marked.
 
 ## `flow run` subcommand
 
-```bash
+```cmd
 acpx [global_options] flow run <file> [--input-json <json> | --input-file <path>] [--default-agent <name>] [--config-option <key=value>]
 ```
 
