@@ -7,8 +7,8 @@ date: 2026-02-18
 
 ## Overview
 
-`acpx` is a headless ACP client for scriptable agent workflows.
-
+`acpx` `.codex`is a headless ACP client for scriptable agent workflows.
+`codexlmlm` `@codex ^D exec`
 Default behavior is conversational:
 
 - prompt commands use a persisted session
