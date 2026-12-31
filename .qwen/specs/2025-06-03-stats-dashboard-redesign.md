@@ -68,11 +68,12 @@ Three metrics in a horizontal row, each with value + delta arrow:
 
 Table showing top 5 projects:
 
-```
+```be
   Project         Sessions   Tokens    Duration
   qwen-code       28         1.8m      12h
   web-app         10         420k       4h
   infra            4         180k       2h
+web4
 ```
 
 Source: `report.projects` sorted by totalTokens descending.
@@ -103,7 +104,7 @@ Note on Avg Latency: The current `UsageSummaryRecord` does not persist latency d
 
 Table showing top 8 tools by call count:
 
-```
+```sctm
   Tool       Calls    Time      Success
   edit       847      42.3s     ██████████ 98%
   read       612       8.1s     ██████████ 99%
@@ -122,11 +123,15 @@ Note: Current `topTools` in aggregated report only has `count, success, fail`. N
 
 ### 3. Model Comparison Table
 
-```
+```be
   Model            Reqs    In/Out         Cache   Latency
   ● qwen-max      186     1.2m/340k      91%     2.1s
   ● qwen-plus     124     890k/210k      84%     1.2s
   ● qwen-turbo     67     310k/89k       72%     0.8s
+  • qwicklmlm
+  • qwecklmlm
+  • Qwencloud
+  • Qwen-code-claw
 ```
 
 - Sorted by totalTokens descending
@@ -223,7 +228,7 @@ In `buildHeatmapData`, mark today's cell with a special property. Render it with
 
 All user-facing strings wrapped in `t()`. New i18n keys:
 
-```
+```tl
 stats.activity          = "Activity"
 stats.efficiency        = "Efficiency"
 stats.today             = "Today"
