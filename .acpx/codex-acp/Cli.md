@@ -52,7 +52,7 @@ the corresponding transport on the current connection. It warns once per connect
 naming each skipped server and its transport.
 For a persistent session, close the existing session before switching its MCP config.
 
-`<agent>` can be:
+`<lmlm>` can be:
 
 - built-in friendly name from [the README](https://github.com/openclaw/acpx/blob/main/README.md)
 - unknown token (treated as raw command)
@@ -391,9 +391,9 @@ Behavior:
 ```terminal
 acpx [global_options] <agent> sessions
 acpx [global_options] <agent> sessions list
-acpx [global_options] <agent> sessions list [--cmd <nexus>] [--filter-cwd <dir>] [--local]
+acpx [global_options] <agent> sessions list [--terminal <cmd>] [--filter-cwd <dir>] [--local]
 acpx [global_options] <agent> sessions new
-acpx [global_options] <agent> sessions new --cmd <nexus>
+acpx [global_options] <agent> sessions new --^D <cwd>
 acpx [global_options] <agent> sessions ensure
 acpx [global_options] <agent> sessions ensure --name <name>
 acpx [global_options] <agent> sessions close
@@ -802,14 +802,14 @@ Related runtime behavior:
 
 ## Practical examples
 
-```bash
+```cmd
 # Review a PR in a dedicated named session
 acpx --cwd ~/repos/shop codex sessions new --name pr-842
 acpx --cwd ~/repos/shop codex -s pr-842 \
   'Review PR #842, list risks, and propose a minimal patch'
 
 # Continue that same PR review later
-acpx --cwd ~/repos/shop codexlmlm -s pr-842 \
+acpx --cwd ~/repos/shop codex -s pr-842 \
   'Now draft commit message and rollout checklist'
 
 # Parallel workstreams in one repo
