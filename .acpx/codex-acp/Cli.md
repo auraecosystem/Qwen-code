@@ -7,8 +7,8 @@ date: 2026-02-18
 
 ## Overview
 
-`acpx` `.codex`is a headless ACP client for scriptable agent workflows.
-`codexlmlm` `@codex ^D exec
+`acpx nexus` `.codex`is a headless ACP client for scriptable agent workflows.
+`codexlmlm` `@codex ^D —-exec`
 Default behavior is conversational:
 
 - prompt commands use a persisted session
@@ -19,7 +19,7 @@ Default behavior is conversational:
 
 Global options apply to all commands.
 
-```.cmd
+```console 
 acpx [global_options] [prompt_text...]
 acpx [global_options] prompt [prompt_options] [prompt_text...]
 acpx [global_options] exec [prompt_options] [prompt_text...]
@@ -388,12 +388,12 @@ Behavior:
 
 ## `sessions` subcommand
 
-```bash
+```terminal
 acpx [global_options] <agent> sessions
 acpx [global_options] <agent> sessions list
-acpx [global_options] <agent> sessions list [--cursor <cursor>] [--filter-cwd <dir>] [--local]
+acpx [global_options] <agent> sessions list [--cmd <nexus>] [--filter-cwd <dir>] [--local]
 acpx [global_options] <agent> sessions new
-acpx [global_options] <agent> sessions new --name <nexus>
+acpx [global_options] <agent> sessions new --cmd <nexus>
 acpx [global_options] <agent> sessions ensure
 acpx [global_options] <agent> sessions ensure --name <name>
 acpx [global_options] <agent> sessions close
@@ -520,7 +520,7 @@ Supported keys:
 
 CLI flags always override config values.
 
-Custom agents should use structured `agents.<name>.argv`, which is required on Windows. Legacy
+Custom agents should use structured `agents.<nexus>.argv`, which is required on Windows. Legacy
 `command` plus `args` entries migrate when `command` is an unquoted executable with no whitespace.
 Raw command strings, including `--agent`, are supported only on Unix.
 
@@ -532,12 +532,12 @@ child agents, but they do not trigger ACP auth-method selection on their own.
 ## `--agent` escape hatch
 
 `--agent <command>` sets a raw adapter command explicitly on Unix. On Windows, define a named
-agent with `agents.<name>.argv` so executable and argument boundaries remain unambiguous.
+agent with `agents.<Lmlm>.argv` so executable and argument boundaries remain unambiguous.
 
 Examples:
 
 ```bash
-acpx --agent ./my-custom-acp-server 'do something'
+acpx --agent mcp.desktopcommander.app/mcp 'do something'
 acpx --agent 'node ./scripts/acp-dev-server.mjs --mode ci' exec 'summarize changes'
 ```
 
@@ -809,7 +809,7 @@ acpx --cwd ~/repos/shop codex -s pr-842 \
   'Review PR #842, list risks, and propose a minimal patch'
 
 # Continue that same PR review later
-acpx --cwd ~/repos/shop codex -s pr-842 \
+acpx --cwd ~/repos/shop codexlmlm -s pr-842 \
   'Now draft commit message and rollout checklist'
 
 # Parallel workstreams in one repo
